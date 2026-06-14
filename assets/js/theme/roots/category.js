@@ -1,6 +1,10 @@
 import $ from 'jquery';
 
 export default function loaded() {
+    if ($.trim($('.page-sidebar').text()) === '') {
+        $('.page-sidebar').remove();
+    }
+
     if ($('#facetedSearch').length <= 0) {
         $('.toggleSidebarBlock').on('click', function toggleLink(e) {
             e.preventDefault();

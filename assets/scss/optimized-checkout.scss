@@ -21,9 +21,9 @@
 
 .optimizedCheckout-header {
     background-color: stencilColor("optimizedCheckout-header-backgroundColor");
-    /* stylelint-disable function-url-quotes*/
+    // scss-lint:disable StringQuotes
     background-image: url(stencilImage('optimizedCheckout-backgroundImage', 'optimizedCheckout-backgroundImage-size'));
-    /* stylelint-enable */
+    // scss-lint:enable StringQuotes
     background-size: cover;
     border-color: stencilColor("optimizedCheckout-header-borderColor");
     color: stencilColor("optimizedCheckout-header-textColor");
@@ -380,36 +380,4 @@ $optimizedCheckout-input--error-boxShadow: 0 0 3px transparentize(stencilColor("
     color: stencilColor("optimizedCheckout-loadingToaster-textColor");
 }
 
-.modal.modal--afterOpen.optimizedCheckout-contentPrimary{
-    visibility: visible !important;
-    display: block !important;
-    max-width: 100%;
-    overflow-y: scroll;
-}
-
-.checkoutHeader{
-    display: flex;
-    align-items: center;
-}
-
-$logo-size: stencilNumber("logo_size");
-$logo-size-mobile: stencilNumber("logo_size_mobile");
-// Roots Styles
-.checkoutHeader-logo{
-    display: block;
-    @if (null != $logo-size and 0px != $logo-size) {
-        width: $logo-size;
-    }
-}
-
-@media only screen and (max-width: 800px){
-    .checkoutHeader-logo{
-        display: block;
-        @if (null != $logo-size-mobile and 0px != $logo-size-mobile) {
-            width: $logo-size-mobile;
-        }
-    }
-}
-
 @import "roots/mods";
-

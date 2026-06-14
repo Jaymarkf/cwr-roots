@@ -1,6 +1,6 @@
 {{#partial "page"}}
 
-<div class="container">
+<div class="container sd">
     {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
     <main class="page">
         {{#unless theme_settings.hide_page_heading }}
@@ -16,10 +16,8 @@
             </ul>
         </nav>
         {{/if}}
-        
-        {{{region name="page_builder_content"}}}
     
-        <div class="page-content">
+        <div class="page-content bc-content">
             {{#replace '%%Syndicate%%' page.content}}
                 {{> components/page/rss_feed}}
             {{else}}
@@ -39,7 +37,6 @@
         {{/if}}
     </main>
 </div>
-
 {{/partial}}
-
 {{> layout/base}}
+

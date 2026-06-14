@@ -36,25 +36,24 @@ product:
     }}
 {{/partial}}
 {{#partial "amp-scripts"}}
-    <script nonce="{{nonce}}" async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
-    <script nonce="{{nonce}}" async custom-element="amp-carousel" src="https://cdn.ampproject.org/v0/amp-carousel-0.1.js"></script>
+    <script async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
+    <script async custom-element="amp-carousel" src="https://cdn.ampproject.org/v0/amp-carousel-0.1.js"></script>
     {{#if settings.add_this.buttons}}
-        <script nonce="{{nonce}}" async custom-element="amp-social-share" src="https://cdn.ampproject.org/v0/amp-social-share-0.1.js"></script>
+        <script async custom-element="amp-social-share" src="https://cdn.ampproject.org/v0/amp-social-share-0.1.js"></script>
     {{/if}}
-    <script nonce="{{nonce}}" async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
+    <script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
     {{#if product.videos}}
-        <script nonce="{{nonce}}" async custom-element="amp-youtube" src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
+        <script async custom-element="amp-youtube" src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
     {{/if}}
 {{/partial}}
 {{#partial "page"}}
     {{> components/amp/common/header }}
-    <div>
-        {{> components/amp/products/product-view}}
+    <div itemscope itemtype="http://schema.org/Product">
+        {{> components/amp/products/product-view schema=true}}
     </div>
-    {{> components/products/schema}}
     {{#if settings.amp_analytics_id}}
         <amp-analytics type="googleanalytics">
-            <script nonce="{{nonce}}" type="application/json">
+            <script type="application/json">
             {
                 "vars": {
                     "account": "{{settings.amp_analytics_id}}"

@@ -1,13 +1,12 @@
 ---
 cart: true
 ---
-{{inject 'cancelButtonText' (lang 'common.cancel')}}
 {{#partial "page"}}
-{{inject 'invalidEntryMessage' (lang 'cart.invalid_entry_message')}}
+<div class="custom-margin">
 <div class="page">
     <div class="container">
         <main class="page-content" data-cart>
-            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+  <!--          {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}-->
     
             {{> components/cart/page-title}}
     
@@ -21,7 +20,7 @@ cart: true
                 <div data-cart-content>
                     {{> components/cart/content}}
                 </div>
-
+    
                 <div data-cart-totals>
                     {{> components/cart/totals}}
                 </div>
@@ -40,7 +39,27 @@ cart: true
                         <a class="button" href="{{urls.home}}" title="{{lang 'cart.continue_shopping'}}">{{lang 'cart.continue_shopping'}}</a>
                     </div>
                 {{/if}}
-    
+                <!--Bread Button-->
+                <!-- <div class="cart-additionalCheckoutButtons">-->
+                <!--   <p class="or-use-label">-- or use --</p>-->
+           
+
+                <!--</div>-->
+                <!--<div class="cart-additionalCheckoutButtons">-->
+                <!--    <div style="height:35px;width: 400px; float:right;margin: 0 0 1rem;">-->
+                <!--           <div data-pp-message-->
+                <!--                data-pp-style-layout="inline"-->
+                <!--                data-pp-style-text-color="white"-->
+                <!--                data-pp-style-color="white"-->
+                <!--                data-pp-style-ratio="8x1"-->
+                <!--                id="paypal-commerce-cart-messaging-banner"-->
+                <!--                data-pp-amount="{{#replace '$' cart.grand_total.formatted}}{{/replace}}" -->
+                <!--                style="color: #023187;border: 1px solid #009cde;padding: 1rem 0.5rem 0.5rem 4rem;"> </div>             -->
+                <!--    </div>-->
+                <!--</div>-->
+
+                  
+                <!--End of Bread button-->
                 {{#if cart.additional_checkout_buttons}}
                     <div class="cart-additionalCheckoutButtons">
                         {{#each cart.additional_checkout_buttons}}
@@ -48,11 +67,32 @@ cart: true
                         {{/each}}
                     </div>
                 {{/if}}
+                
+                
             {{else}}
                 <h3>{{lang 'cart.checkout.empty_cart'}}</h3>
             {{/if}}
+             <!--<div class="cart-additionalCheckoutButtons">-->
+             <!--     <div style="height:35px; width:450px; float:right; margin: 0 0 1rem;">-->
+             <!--         {{{region name="header_bottom"}}}-->
+             <!--     </div>-->
+             <!--</div>-->
         </main>
     </div>
 </div>
+</div>
 {{/partial}}
 {{> layout/base}}
+<style>
+    .cart-additionalCheckoutButtons .FloatRight p {
+    	display: none;
+    }
+    .cart-additionalCheckoutButtons .or-use-label {
+        text-align: right;
+        padding: 0;
+        margin: 1rem 0;
+    }
+    .cart-additionalCheckoutButtons .CheckoutButton{
+        margin-bottom: 0;
+    }
+</style>

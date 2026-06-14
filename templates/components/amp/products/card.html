@@ -1,7 +1,7 @@
 <article class="card {{#if alternate}}card--alternate{{/if}}">
     <figure class="card-figure">
-        {{#or price.sale_price_with_tax.value price.sale_price_without_tax.value}}
-            {{#if theme_settings.product_sale_badges}}
+        {{#or price.non_sale_price_with_tax price.non_sale_price_without_tax}}
+            {{#if theme_settings.show_sale_badges}}
                 <div class="sale-sash">
                     <span class="sale-text">On Sale!</span>
                 </div>
@@ -20,16 +20,16 @@
         {{#and rating show_rating}}
             <p class="card-text" data-test-info-type="productRating">
                 <span class="rating--small">
-                    {{> components/amp/products/ratings rating_target=name rating=rating}}
+                    {{> components/amp/products/ratings rating=rating}}
                 </span>
             </p>
         {{/and}}
         {{#if brand.name}}
             <p class="card-text" data-test-info-type="brandName">{{brand.name}}</p>
         {{/if}}
-        <h3 class="card-title">
+        <h4 class="card-title">
             <a data-vars-product-link="{{url}}" data-vars-product-id="{{id}}" data-vars-product-name="{{name}}" href="{{url}}">{{name}}</a>
-        </h3>
+        </h4>
 
         <div class="card-text" data-test-info-type="price">
             {{#or customer (if theme_settings.restrict_to_login '!==' true)}}

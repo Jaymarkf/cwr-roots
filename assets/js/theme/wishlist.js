@@ -2,8 +2,8 @@ import 'foundation-sites/js/foundation/foundation';
 import 'foundation-sites/js/foundation/foundation.reveal';
 import nod from './common/nod';
 import PageManager from './page-manager';
-import { wishlistPaginatorHelper } from './common/utils/pagination-utils';
-import { announceInputErrorMessage } from './common/utils/form-utils';
+import { api } from '@bigcommerce/stencil-utils';
+import { defaultModal } from './global/modal';
 
 export default class WishList extends PageManager {
     constructor(context) {
@@ -34,7 +34,6 @@ export default class WishList extends PageManager {
     registerAddWishListValidation($addWishlistForm) {
         this.addWishlistValidator = nod({
             submit: '.wishlist-form input[type="submit"]',
-            tap: announceInputErrorMessage,
         });
 
         this.addWishlistValidator.add([
@@ -45,7 +44,7 @@ export default class WishList extends PageManager {
 
                     cb(result);
                 },
-                errorMessage: this.context.enterWishlistNameError,
+                errorMessage: 'You must enter a wishlist name.',
             },
         ]);
 
@@ -60,17 +59,37 @@ export default class WishList extends PageManager {
         });
     }
 
+    wishListHandler() {
+        $('body').on('click', '[data-wishlist]', event => {
+            const wishListUrl = event.currentTarget.href;
+            const modal = defaultModal();
+
+            event.preventDefault();
+
+            modal.open();
+
+            api.getPage(wishListUrl, this.options, (err, content) => {
+                if (err) {
+                    return modal.updateContent(err);
+                }
+
+                modal.updateContent(content, { wrap: true });
+
+                const $wishlistForm = $('.wishlist-form', modal.$content);
+
+                this.registerAddWishListValidation($wishlistForm);
+            });
+        });
+    }
+
     onReady() {
         const $addWishListForm = $('.wishlist-form');
-
-        if ($('[data-pagination-wishlist]').length) {
-            wishlistPaginatorHelper();
-        }
 
         if ($addWishListForm.length) {
             this.registerAddWishListValidation($addWishListForm);
         }
 
         this.wishlistDeleteConfirm();
+        this.wishListHandler();
     }
 }

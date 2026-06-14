@@ -18,10 +18,10 @@ brand:
     {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
     {{#if brand.image}}
         <div class="brand-image-container">
-            <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage brand.image 'brand_size'}}">
+            <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage brand.image 'thumb_size'}}">
         </div>
     {{/if}}
-    <h1 class="page-heading">{{{brand.name}}}</h1>
+    <h1 class="page-heading">{{brand.name}}</h1>
     {{{region name="brand_below_header"}}}
 </div>
 <div class="grid-bg">
@@ -32,16 +32,12 @@ brand:
             </aside>
         
             <main class="page-content" id="product-listing-container">
-                {{#if brand.search_error }}
-                    <p>{{lang 'search.errorMessage'}}</p>
+                {{#if brand.products}}
+                    {{> components/brand/product-listing}}
                 {{else}}
-                    {{#if brand.products}}
-                        {{> components/brand/product-listing}}
-                    {{else}}
-                        <p>{{lang 'brands.no_products'}}</p>
-                    {{/if}}
-                    {{{region name="brand_below_content"}}}
+                    <p>{{lang 'brands.no_products'}}</p>
                 {{/if}}
+                {{{region name="brand_below_content"}}}
             </main>
         </div>
     </div>

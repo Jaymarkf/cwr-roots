@@ -1,34 +1,9 @@
-<article
-    class="card
-    {{#if alternate}} card--alternate{{/if}}
-    {{#or price.non_sale_price_with_tax price.non_sale_price_without_tax}} has-sale-price{{/or}}"
-    {{#if settings.data_tag_enabled}}
-        data-event-type="{{event}}"
-        data-entity-id="{{id}}"
-        data-position="{{position}}"
-        data-name="{{name}}"
-        data-product-category="
-        {{#each category}}
-            {{#if @last}}
-                {{this}}
-            {{else}}
-                {{this}}, 
-            {{/if}}
-        {{/each}}"
-        data-product-brand="{{brand.name}}"
-        data-product-price="
-        {{#or customer (unless theme_settings.restrict_to_login)}}
-            {{#if price.with_tax}}
-                {{price.with_tax.value}}
-            {{else}}
-                {{price.without_tax.value}}
-            {{/if}}
-        {{else}}
-            {{lang 'common.login_for_pricing'}}
-        {{/or}}"
-    {{/if}}>
+<article class="card {{#if alternate}}card--alternate{{/if}} {{#or price.non_sale_price_with_tax price.non_sale_price_without_tax}}has-sale-price{{/or}}" {{#if settings.data_tag_enabled}} data-event-type="{{event}}" data-entity-id="{{id}}" data-position="{{position}}" data-name="{{name}}" data-product-category="{{#each category}}{{#if @last}}{{this}}{{else}}{{this}}, {{/if}}{{/each}}" data-product-brand="{{brand.name}}" data-product-price="{{#if price.with_tax}}{{price.with_tax.value}}{{else}}{{price.without_tax.value}}{{/if}}"  {{/if}}>
     <figure class="card-figure">
-        {{#or price.sale_price_with_tax.value price.sale_price_without_tax.value}}
+        {{#or (if sku '==' 'RF-6UCB2') (if sku '==' 'GS2-UG+B2')}}
+            <img class="lazyload" src="{{cdn 'img/loading.svg'}}" data-src="https://cdn11.bigcommerce.com/s-hpj3g3yvwh/images/stencil/original/image-manager/best-buy-02-yellow.png?t=1732153730" style="position: absolute; top: 10px; right: 10px; z-index:1;">
+        {{/or}}
+        {{#or price.non_sale_price_with_tax price.non_sale_price_without_tax}}
             {{#if theme_settings.show_sale_badges}}
                 <div class="sale-flag-side">
                     <span class="sale-text">Sale</span>
@@ -45,7 +20,7 @@
             {{/if}}
             {{#if out_of_stock_message}}
                 <div class="stock-badge">
-                    <span class="stock-message">{{{out_of_stock_message}}}</span>
+                    <span class="stock-message">{{out_of_stock_message}}</span>
                 </div>
             {{/if}}
         {{/if}}
@@ -58,18 +33,27 @@
             {{/unless}}
         {{/is}}
 
-        <a href="{{url}}" 
-           class="card-figure__link"
-           aria-label="{{> components/products/product-info}}"
-           {{#if settings.data_tag_enabled}} data-event-type="product-click" {{/if}}
-        >
+        <a href="{{url}}" {{#if settings.data_tag_enabled}} data-event-type="product-click" {{/if}}>
             <div class="card-img-container">
                 <img class="card-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image 'productgallery_size' (cdn theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}">
             </div>
         </a>
-        {{#or theme_settings.show_product_quick_view show_cart_action show_compare}}
-            <figcaption class="card-figcaption">
+        
+        <figcaption class="card-figcaption">
+            <!--noprice-->
+            {{#if id '==' '205'}}
+                <div class="hover-call-for-price">
+                    <span>Contact CWR at 800-444-3563 for discounted price</span>
+                </div>
+            {{else}}
+                {{#if price.without_tax.formatted '===' '$0.00'}}
+                    <div class="hover-call-for-price">
+                        <span>Contact CWR at 800-444-3563 for discounted price</span>
+                    </div>
+                {{else}}
+            
                 <div class="card-figcaption-body">
+
                     <div class="card-figcaption--action-buttons">
                     {{#unless hide_product_quick_view}}
                         {{#if theme_settings.show_product_quick_view}}
@@ -98,34 +82,56 @@
                     {{/or}}
                     </div>
                     {{#if show_compare}}
+
                         <label class="card-compare" for="compare-{{id}}">
+
                             <input type="checkbox" class="compare-input" name="products[]" value="{{id}}" id="compare-{{id}}" data-compare-id="{{id}}"> <span style="display:none;">Remove from </span>{{lang 'products.compare'}}
                         </label>
                         <div class="compare-button-wrap">
+
                             <a class="compare-button" href="{{urls.compare}}" data-compare-nav>Compare <span class="countPill countPill--positive countPill--alt"></span> Items</a>
+                            {{/if}}
                         </div>
-                    {{/if}}
+
                 </div>
-            </figcaption>
-        {{/or}}
+
+                {{/if}}
+            {{/if}}
+                    
+                        
+        </figcaption>
+
     </figure>
-    <div class="card-body">
-        <div>
+    <div class="card-body card-content-details">
+        <div class="card-content-width">
+            <div class="stamped-ratingg">
+                <span class="stamped-product-reviews-badge stamped-main-badge" data-id="{{id}}" data-product-title="{{name}}"  style="display: inline-block;">{{ product.metafields.stamped.badge }}</span>
+            </div>
             <h4 class="card-title">
-                <a aria-label="{{> components/products/product-info}}" 
-                    href="{{url}}"
-                    {{#if settings.data_tag_enabled}} data-event-type="product-click" {{/if}}
-                >
-                    {{name}}
-                </a>
+                <a href="{{url}}" {{#if settings.data_tag_enabled}} data-event-type="product-click" {{/if}}>{{name}}</a>
             </h4>
+            {{#if sku}}
+                <div class="productSKU" id="categorySKU">
+                    <dt class="productView-info-name sku-label">SKU: </dt>
+                    <dd class="productView-info-value" data-product-sku>{{sku}}</dd>
+                </div>
+            {{/if}}
             <div class="card-text" data-test-info-type="price">
+            {{#if id '==' '205'}}
+                <div class="price-section price-section--withoutTax ">
+                    <div class="grid-price-call">
+                        <span>Call for pricing and ordering</span>
+                    </div>
+                </div>
+            {{else}}
                 {{#or customer (if theme_settings.restrict_to_login '!==' true)}}
                     {{> components/products/price price=price}}
                 {{else}}
                     {{> components/common/login-for-pricing}}
                 {{/or}}
+            {{/if}}
             </div>
+
             {{#if theme_settings.card-show-brand}}
                 {{#if brand.name}}
                     <p class="card-text brand-name" data-test-info-type="brandName">{{brand.name}}</p>

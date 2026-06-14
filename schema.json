@@ -18,18 +18,8 @@
       },
       {
         "type": "color",
-        "label": "Primary Navigation Top & Bottom Border",
-        "id": "navPages-borderColor"
-      },
-      {
-        "type": "color",
         "label": "Body Background",
         "id": "body-bg"
-      },
-      {
-        "type": "color",
-        "label": "Product Grid Background",
-        "id": "grid-bg"
       },
       {
         "type": "color",
@@ -132,11 +122,6 @@
         "type": "color",
         "label": "Inactive Links on Hover",
         "id": "navPages-color-hover"
-      },
-      {
-        "type": "color",
-        "label": "MENU Icon (Desktop)",
-        "id": "nav-toggle-desktop"
       },
       {
         "type": "color",
@@ -366,11 +351,6 @@
       },
       {
         "type": "color",
-        "label": "Sale Badge Hover Background",
-        "id": "color_hover_product_sale_badges"
-      },
-      {
-        "type": "color",
         "label": "Stock Badge Text",
         "id": "stockBadge-textColor"
       },
@@ -592,100 +572,6 @@
           {
             "value": 18,
             "label": "18px"
-          }
-        ]
-      },
-      {
-        "type": "font",
-        "label": "Buttons",
-        "id": "buttons-font",
-        "options": [
-          {
-            "group": "Barlow",
-            "label": "Barlow",
-            "value": "Google_Barlow_700"
-          },
-          {
-            "group": "Montserrat",
-            "label": "Montserrat",
-            "value": "Google_Montserrat_400"
-          },
-          {
-            "group": "Open Sans",
-            "label": "Open Sans",
-            "value": "Google_Open+Sans_400"
-          },
-          {
-            "group": "Open Sans",
-            "label": "Open Sans Bold",
-            "value": "Google_Open+Sans_700"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto",
-            "value": "Google_Roboto_400"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto Condensed",
-            "value": "Google_Roboto+Condensed_400"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto Condensed Bold",
-            "value": "Google_Roboto+Condensed_600"
-          },
-          {
-            "group": "Volkhov",
-            "label": "Volkhov",
-            "value": "Google_Volkhov_400"
-          }
-        ]
-      },
-      {
-        "type": "font",
-        "label": "Main Navigation Font",
-        "id": "navPages-font",
-        "options": [
-          {
-            "group": "Barlow",
-            "label": "Barlow",
-            "value": "Google_Barlow_700"
-          },
-          {
-            "group": "Montserrat",
-            "label": "Montserrat",
-            "value": "Google_Montserrat_400"
-          },
-          {
-            "group": "Open Sans",
-            "label": "Open Sans",
-            "value": "Google_Open+Sans_400"
-          },
-          {
-            "group": "Open Sans",
-            "label": "Open Sans Bold",
-            "value": "Google_Open+Sans_700"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto",
-            "value": "Google_Roboto_400"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto Condensed",
-            "value": "Google_Roboto+Condensed_400"
-          },
-          {
-            "group": "Roboto",
-            "label": "Roboto Condensed Bold",
-            "value": "Google_Roboto+Condensed_600"
-          },
-          {
-            "group": "Volkhov",
-            "label": "Volkhov",
-            "value": "Google_Volkhov_400"
           }
         ]
       },
@@ -1242,6 +1128,100 @@
         ]
       },
       {
+        "type": "font",
+        "label": "Buttons",
+        "id": "buttons-font",
+        "options": [
+          {
+            "group": "Barlow",
+            "label": "Barlow",
+            "value": "Google_Barlow_700"
+          },
+          {
+            "group": "Montserrat",
+            "label": "Montserrat",
+            "value": "Google_Montserrat_400"
+          },
+          {
+            "group": "Open Sans",
+            "label": "Open Sans",
+            "value": "Google_Open+Sans_400"
+          },
+          {
+            "group": "Open Sans",
+            "label": "Open Sans Bold",
+            "value": "Google_Open+Sans_700"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto",
+            "value": "Google_Roboto_400"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto Condensed",
+            "value": "Google_Roboto+Condensed_400"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto Condensed Bold",
+            "value": "Google_Roboto+Condensed_600"
+          },
+          {
+            "group": "Volkhov",
+            "label": "Volkhov",
+            "value": "Google_Volkhov_400"
+          }
+        ]
+      },
+      {
+        "type": "font",
+        "label": "Main Navigation Font",
+        "id": "navPages-font",
+        "options": [
+          {
+            "group": "Barlow",
+            "label": "Barlow",
+            "value": "Google_Barlow_700"
+          },
+          {
+            "group": "Montserrat",
+            "label": "Montserrat",
+            "value": "Google_Montserrat_400"
+          },
+          {
+            "group": "Open Sans",
+            "label": "Open Sans",
+            "value": "Google_Open+Sans_400"
+          },
+          {
+            "group": "Open Sans",
+            "label": "Open Sans Bold",
+            "value": "Google_Open+Sans_700"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto",
+            "value": "Google_Roboto_400"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto Condensed",
+            "value": "Google_Roboto+Condensed_400"
+          },
+          {
+            "group": "Roboto",
+            "label": "Roboto Condensed Bold",
+            "value": "Google_Roboto+Condensed_600"
+          },
+          {
+            "group": "Volkhov",
+            "label": "Volkhov",
+            "value": "Google_Volkhov_400"
+          }
+        ]
+      },
+      {
         "type": "heading",
         "content": "Card Title"
       },
@@ -1298,19 +1278,19 @@
         "force_reload": true,
         "options": [
           {
-            "value": 5,
+            "value": "5",
             "label": "5"
           },
           {
-            "value": 10,
+            "value": "10",
             "label": "10"
           },
           {
-            "value": 15,
+            "value": "15",
             "label": "15"
           },
           {
-            "value": 20,
+            "value": "20",
             "label": "20"
           }
         ]
@@ -1320,26 +1300,6 @@
         "label": "Require Customer Login to Purchase",
         "force_reload": true,
         "id": "restrict_to_login"
-      },
-      {
-        "type": "heading",
-        "content": "Accessibility"
-      },
-      {
-        "type": "select",
-        "label": "Focus Outline",
-        "id": "focus_outline",
-        "options": [
-          {
-            "value": "2px",
-            "label": "Enabled"
-          },
-          {
-            "value": "none",
-            "label": "disabled"
-          }
-        ],
-        "force_reload": true
       },
       {
         "type": "heading",
@@ -1692,8 +1652,16 @@
             "label": "96"
           },
           {
-            "value": 100,
-            "label": "100"
+            "value": 108,
+            "label": "108"
+          },
+          {
+            "value": 120,
+            "label": "120"
+          },
+          {
+            "value": 1200,
+            "label": "Unlimited (1200)"
           }
         ]
       },
@@ -1736,8 +1704,16 @@
             "label": "96"
           },
           {
-            "value": 100,
-            "label": "100"
+            "value": 108,
+            "label": "108"
+          },
+          {
+            "value": 120,
+            "label": "120"
+          },
+          {
+            "value": 1200,
+            "label": "Unlimited (1200)"
           }
         ]
       },
@@ -1780,8 +1756,16 @@
             "label": "96"
           },
           {
-            "value": 100,
-            "label": "100"
+            "value": 108,
+            "label": "108"
+          },
+          {
+            "value": 120,
+            "label": "120"
+          },
+          {
+            "value": 1200,
+            "label": "Unlimited (1200)"
           }
         ]
       },
@@ -1828,8 +1812,16 @@
             "label": "96"
           },
           {
-            "value": 100,
-            "label": "100"
+            "value": 108,
+            "label": "108"
+          },
+          {
+            "value": 120,
+            "label": "120"
+          },
+          {
+            "value": 1200,
+            "label": "Unlimited (1200)"
           }
         ]
       },
@@ -1880,6 +1872,32 @@
             "label": "As Entered"
           }
         ]
+      },
+      {
+        "type": "heading",
+        "content": "Shopping Cart & Checkout"
+      },
+      {
+        "type": "text",
+        "label": "GeoTrust SSL Common Name",
+        "force_reload": true,
+        "id": "geotrust_ssl_common_name"
+      },
+      {
+        "type": "select",
+        "label": "GeoTrust Seal Size",
+        "id": "geotrust_ssl_seal_size",
+        "options": [
+          {
+            "value": "M",
+            "label": "Medium"
+          },
+          {
+            "value": "S",
+            "label": "Small"
+          }
+        ],
+        "force_reload": true
       }
     ]
   },
@@ -1899,12 +1917,6 @@
       {
         "type": "heading",
         "content": "Footer"
-      },
-      {
-        "type": "checkbox",
-        "label": "Show Newsletter Signup",
-        "force_reload": true,
-        "id": "show_newsletter_signup"
       },
       {
         "type": "checkbox",
@@ -1968,12 +1980,6 @@
       },
       {
         "type": "checkbox",
-        "label": "Klarna",
-        "force_reload": true,
-        "id": "show_accept_klarna"
-      },
-      {
-        "type": "checkbox",
         "label": "Show &quot;&copy;&quot;, Current Year and Store Name",
         "force_reload": true,
         "id": "show_copyright_footer"
@@ -1986,7 +1992,7 @@
       },
       {
         "type": "checkbox",
-        "label": "Show &quot;Theme by Weizen Young&quot;",
+        "label": "Show &quot;Built by Weizen Young&quot;",
         "force_reload": true,
         "id": "show_built_by"
       },
@@ -2443,12 +2449,6 @@
         "id": "show_product_dimensions"
       },
       {
-        "type": "checkbox",
-        "label": "Show Quantity Select",
-        "force_reload": true,
-        "id": "show_product_quantity_box"
-      },
-      {
         "type": "heading",
         "content": "Product Cards"
       },
@@ -2486,7 +2486,7 @@
       },
       {
         "type": "checkbox",
-        "label": "Show &quot;Shop by Price&quot; (only available when filters are disabled)",
+        "label": "Show &quot;Shop by Price&quot;",
         "force_reload": true,
         "id": "shop_by_price_visibility"
       },
@@ -3308,96 +3308,16 @@
     "enable": "smartButtons",
     "settings": [
       {
-        "type": "heading",
-        "content": "Wallet Buttons"
+        "type": "checkbox",
+        "label": "Show PayPal tagline",
+        "force_reload": true,
+        "id": "paymentbuttons-paypal-tagline"
       },
       {
         "type": "checkbox",
-        "label": "Show quick payment buttons",
+        "label": "Show funding icons",
         "force_reload": true,
-        "id": "show_quick_payment_buttons"
-      },
-      {
-        "type": "select",
-        "label": "Number of buttons always visible",
-        "force_reload": true,
-        "id": "paymentbuttons-number-of-buttons",
-        "options": [
-          {
-            "value": 1,
-            "label": "1"
-          },
-          {
-            "value": 2,
-            "label": "2"
-          }
-        ]
-      },
-      {
-        "type": "sort",
-        "label": "i18n.ProviderSortingOrderLabel",
-        "id": "paymentbuttons-provider-sorting",
-        "force_reload": true,
-        "options": [
-          {
-            "value": "paypal",
-            "label": "i18n.PayPalProviderSortingLabel",
-            "enabledBy": "paypal"
-          },
-          {
-            "value": "paypal-credit",
-            "label": "i18n.PayPalCreditProviderSortingLabel",
-            "enabledBy": "paypal-credit"
-          },
-          {
-            "value": "paypal-venmo",
-            "label": "i18n.PayPalVenmoProviderSortingLabel",
-            "enabledBy": "paypal-venmo"
-          },
-          {
-            "value": "googlepay",
-            "label": "i18n.GooglepayProviderSortingLabel",
-            "enabledBy": "googlepay"
-          },
-          {
-            "value": "applepay",
-            "label": "i18n.ApplepayProviderSortingLabel",
-            "enabledBy": "applepay"
-          },
-          {
-            "value": "amazonpay",
-            "label": "i18n.AmazonProviderSortingLabel",
-            "enabledBy": "amazonpay"
-          }
-        ]
-      },
-      {
-        "type": "heading",
-        "content": "Buttons Container Size"
-      },
-      {
-        "type": "select",
-        "label": "Button Container",
-        "force_reload": true,
-        "id": "paymentbuttons-container",
-        "options": [
-          {
-            "value": "small",
-            "label": "Small"
-          },
-          {
-            "value": "medium",
-            "label": "Medium"
-          },
-          {
-            "value": "large",
-            "label": "Large"
-          }
-        ]
-      },
-      {
-        "type": "heading",
-        "content": "Smart Paypal Button"
+        "id": "paymentbuttons-paypal-fundingicons"
       },
       {
         "type": "select",
@@ -3441,6 +3361,30 @@
       },
       {
         "type": "select",
+        "label": "Button size",
+        "id": "paymentbuttons-paypal-size",
+        "force_reload": true,
+        "options": [
+          {
+            "value": "small",
+            "label": "Small"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "large",
+            "label": "Large"
+          },
+          {
+            "value": "responsive",
+            "label": "Responsive"
+          }
+        ]
+      },
+      {
+        "type": "select",
         "label": "Button content",
         "id": "paymentbuttons-paypal-label",
         "force_reload": true,
@@ -3476,98 +3420,6 @@
           {
             "value": "vertical",
             "label": "Show buttons vertically"
-          }
-        ]
-      },
-      {
-        "type": "heading",
-        "content": "Checkout PayPal Button"
-      },
-      {
-        "type": "select",
-        "label": "Button Color",
-        "id": "checkout-paymentbuttons-paypal-color",
-        "force_reload": true,
-        "options": [
-          {
-            "value": "gold",
-            "label": "Gold"
-          },
-          {
-            "value": "blue",
-            "label": "Blue"
-          },
-          {
-            "value": "silver",
-            "label": "Silver"
-          },
-          {
-            "value": "black",
-            "label": "Black"
-          },
-          {
-            "value": "white",
-            "label": "White"
-          }
-        ]
-      },
-      {
-        "type": "select",
-        "label": "Button Shape",
-        "id": "checkout-paymentbuttons-paypal-shape",
-        "force_reload": true,
-        "options": [
-          {
-            "value": "pill",
-            "label": "Pill"
-          },
-          {
-            "value": "rect",
-            "label": "Rectangle"
-          }
-        ]
-      },
-      {
-        "type": "select",
-        "label": "Button Size",
-        "id": "checkout-paymentbuttons-paypal-size",
-        "force_reload": true,
-        "options": [
-          {
-            "value": "small",
-            "label": "Small"
-          },
-          {
-            "value": "medium",
-            "label": "Medium"
-          },
-          {
-            "value": "large",
-            "label": "Large"
-          }
-        ]
-      },
-      {
-        "type": "select",
-        "label": "Button Content",
-        "id": "checkout-paymentbuttons-paypal-label",
-        "force_reload": true,
-        "options": [
-          {
-            "value": "checkout",
-            "label": "PayPal Checkout"
-          },
-          {
-            "value": "pay",
-            "label": "Pay With PayPal"
-          },
-          {
-            "value": "buynow",
-            "label": "Buy Now"
-          },
-          {
-            "value": "paypal",
-            "label": "PayPal"
           }
         ]
       }

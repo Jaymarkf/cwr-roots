@@ -14,9 +14,9 @@
         </div>
         <div class="previewCartAction--close">
             <button class="cart-preview-close button button--small button--action" data-cart-preview-toggle>
-                <i class="icon" aria-hidden="true">
+                <span class="icon" aria-hidden="true">
                         <svg><use xlink:href="#icon-close"></use></svg>
-                    </i>
+                </span>
             </button>
         </div>
     </div>
@@ -33,12 +33,7 @@
                         {{#if type '==' 'GiftCertificate'}}
                             <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{cdn ../../theme_settings.default_image_gift_certificate}}" alt="GiftCertificate" title="GiftCertificate">
                         {{else}}
-                            {{> components/common/responsive-img
-                                image=image
-                                fallback_size=../theme_settings.productthumb_size
-                                lazyload=../theme_settings.lazyload_mode
-                                default_image=../theme_settings.default_image_product
-                            }}
+                            <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image 'productthumb_size' (cdn ../../theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}">
                         {{/if}}
                     </div>
                     <div class="previewCartItem-content">
@@ -63,19 +58,15 @@
                 </li>
             {{/each}}
         </ul>
-    {{/if}}
-    <div class="cart-preview-footer">
-        <div class="cart-preview-pricing">
-            <div class="cart-preview-total-price-label">Subtotal</div>
-            <div class="cart-preview-total-price">&nbsp; <strong>{{{cart.sub_total.formatted}}}</strong></div>
+        <div class="cart-preview-footer">
+            <div class="cart-preview-pricing">
+                <div class="cart-preview-total-price-label">Subtotal</div>
+                <div class="cart-preview-total-price">&nbsp; <strong>{{{cart.sub_total.formatted}}}</strong></div>
+            </div>
         </div>
-    </div>
-    {{#if cart.additional_checkout_buttons}}
-        <div class="previewCart-additionalCheckoutButtons">
-            {{#each cart.additional_checkout_buttons}}
-                {{{this}}}
-            {{/each}}
+    {{else}}
+        <div class="previewCart-emptyBody">
+            {{lang 'cart.checkout.empty_cart'}}
         </div>
     {{/if}}
 </div>
-

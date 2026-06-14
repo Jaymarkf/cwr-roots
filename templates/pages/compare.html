@@ -15,9 +15,7 @@
                         <article class="card">
                             <figure class="card-figure">
                                 <div class="card-img-container">
-                                    <a class="card-figure__link" aria-label="{{name}}" href="{{url}}" {{#if settings.data_tag_enabled}} data-event-type="product-click" {{/if}}>
-                                        <img class="card-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image 'product_size' (cdn ../theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}">
-                                    </a>
+                                    <img class="card-image lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage image 'product_size' (cdn ../theme_settings.default_image_product)}}" alt="{{image.alt}}" title="{{image.alt}}">
                                 </div>
                                 <a class="compareTable-removeProduct" data-comparison-remove href="{{#if remove_url}}{{remove_url}}{{else}}#{{/if}}">
                                     <svg class="icon">
@@ -78,7 +76,7 @@
                         <span class="compareTable-headingText">Description</span>
                     </th>
                     {{#each comparisons}}
-                    <td class="compareTable-item">{{{ summary }}}</td>
+                    <td class="compareTable-item">{{ summary }}</td>
                     {{/each}}
                 </tr>
                 {{#if settings.show_product_rating}}
@@ -130,6 +128,7 @@
                     {{/each}}
                 </tr>
             </table>
+    
         </main>
     </div>
 </div>

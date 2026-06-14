@@ -26,10 +26,7 @@ category:
             {{#if category.image}}
                 <img class="lazyload" data-sizes="auto" src="{{cdn 'img/loading.svg'}}" data-src="{{getImage category.image 'zoom_size'}}">
             {{/if}}
-            {{#unless theme_settings.hide_category_page_heading }}
-                <h1 class="page-heading">{{category.name}}</h1>
-            {{/unless}}
-            {{{region name="category_below_header"}}}
+            <h1 class="page-heading">{{category.name}}</h1>
             {{{category.description}}}
             {{{snippet 'categories'}}}
             
@@ -61,7 +58,7 @@ category:
         
         <div class="grid-bg">
             <div class="container">
-                {{#or theme_settings.subcategories_left_column theme_settings.shop_by_price_visibility}}
+                {{#or category.subcategories category.faceted_search_enabled category.shop_by_price}}
                     <aside class="page-sidebar" id="faceted-search-container">
                         {{> components/category/sidebar}}
                     </aside>
@@ -74,7 +71,6 @@ category:
                             <p>{{lang 'categories.no_products'}}</p>
                         </div>
                     {{/if}}
-                    {{{region name="category_below_content"}}}
                 </main>
             </div>
         </div>

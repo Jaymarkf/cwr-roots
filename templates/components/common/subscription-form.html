@@ -1,4 +1,5 @@
-<h5>{{lang 'newsletter.subscribe'}}</h5>
+<h5>Did You Know?</h5>
+<h7>Read about it in our FREE online newsletter.</h7>
 {{#if settings.show_newsletter_summary }}
     <div class="footer-newsletter-summary"><p>{{settings.newsletter_summary}}</p></div>
 {{/if}}
@@ -14,20 +15,8 @@
                 <i class="icon" aria-hidden="true">
                     <svg><use xlink:href="#icon-mail" /></svg>
                 </i>
-                <input class="form-input"
-                       id="nl_email"
-                       name="nl_email"
-                       type="email"
-                       value="{{customer.email}}"
-                       placeholder="{{lang 'newsletter.email_placeholder'}}"
-                       aria-describedby="alertBox-message-text"
-                       aria-required="true"
-                       required
-                >
-                <input class="button button--primary form-prefixPostfix-button--postfix"
-                       type="submit"
-                       value="{{lang 'newsletter.subscribe_submit'}}"
-                >
+                <input class="form-input" id="nl_email" name="nl_email" type="email" value="{{customer.email}}" placeholder="{{lang 'newsletter.email_placeholder'}}">
+                <input class="button form-prefixPostfix-button--postfix" type="submit" value="{{lang 'newsletter.subscribe_submit'}}">
             </div>
         </div>
     </fieldset>

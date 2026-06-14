@@ -10,37 +10,12 @@
 // -----------------------------------------------------------------------------
 
 $cart-item-spacing:                     spacing("single");
-$cart-content-padding-right:            4px;
 
 $cart-thumbnail-maxWidth:               remCalc(100px);
 $cart-thumbnail-height:                 remCalc(100px);
-$cart-thumbnail-maxHeight:              14rem;
-$cart-thumbnail-paddingVertical:        0.5rem;
 
 $cart-item-label-offset:                $cart-thumbnail-maxWidth + $cart-item-spacing;
-$card-preview-zoom-bottom-offset:       6rem;
 
-//
-// Shared styles for additional checkout buttons
-// -----------------------------------------------------------------------------
-
-%additionalCheckoutButtons {
-    @include clearfix;
-
-    .FloatRight {
-        @include clearfix;
-
-        p {
-            float: none !important;
-            margin: spacing("third") 0;
-            text-align: right;
-        }
-
-        div {
-            float: right;
-        }
-    }
-}
 
 // Cart layout
 // -----------------------------------------------------------------------------
@@ -103,8 +78,8 @@ $card-preview-zoom-bottom-offset:       6rem;
         display: table-row; // 1
         padding-left: 0;
 
-        &::before,
-        &::after {
+        &:before,
+        &:after {
             display: none;
         }
     }
@@ -123,13 +98,11 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .cart-item-figure {
-
-    @include cart-item-lazy-load-img-placeholder;
     float: left;
+    height: $cart-thumbnail-height;
     margin-bottom: $cart-item-spacing;
-    position: relative;
-    text-align: center;
     width: grid-calc(4, $total-columns);
+    position: relative;
 
     @include breakpoint("small") {
         // height: auto;
@@ -140,9 +113,10 @@ $card-preview-zoom-bottom-offset:       6rem;
 
     @include breakpoint("medium") {
         float: none;
-        padding: $cart-thumbnail-paddingVertical 0;
         width: grid-calc(1, $total-columns);
     }
+
+    @include lazy-loaded-padding('productthumb_size');
 }
 
 .cart-item-fixed-image {
@@ -150,11 +124,10 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .cart-item-image {
-    max-height: $cart-thumbnail-maxHeight;
-    max-width: get-width(stencilString("productthumb_size"));
+    @include lazy-loaded-img;
 
     @include breakpoint("medium") {
-        margin-left: 0;
+        margin-left:0;
     }
 }
 
@@ -199,14 +172,15 @@ $card-preview-zoom-bottom-offset:       6rem;
             text-align: right;
         }
     }
+
+    + .cart-item-info {
+        margin-top: spacing("half");
+    }
 }
 
 
 // Cart content
 // -----------------------------------------------------------------------------
-.cart-content-padding-right {
-    padding-right: $cart-content-padding-right;
-}
 
 .cart-header-quantity,
 .cart-item-quantity {
@@ -217,6 +191,7 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .cart-item-quantity {
+
     .form-increment {
         display: inline-block;
         margin: 0 spacing("eighth") 1px spacing("single");
@@ -230,7 +205,7 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .cart-item-label {
-    color: stencilColor("color-textBase");
+    color: color("greys", "light");
     float: left;
     margin-bottom: spacing("quarter");
     text-align: right;
@@ -257,18 +232,13 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .cart-item-brand {
-    color: stencilColor("color-textSecondary");
+    color: color("greys", "light");
     margin-bottom: spacing("eighth");
 }
 
 .cart-item-name {
-    display: inline-block;
     font-size: fontSize("smaller");
     margin: 0;
-
-    &__label {
-        display: inline-block;
-    }
 
     + .definitionList {
         margin-top: spacing("quarter");
@@ -351,11 +321,11 @@ $card-preview-zoom-bottom-offset:       6rem;
     }
 
     .form-select {
-        background-position: right remCalc(5px) center;
+        background-position: right remCalc(5px) top remCalc(7px);
         background-size: remCalc(20px) remCalc(20px);
         height: remCalc(32px);
         margin-bottom: spacing("half");
-        padding: 0 spacing("half");
+        padding: spacing("third") spacing("half");
     }
 
     .form-inlineMessage {
@@ -420,6 +390,7 @@ $card-preview-zoom-bottom-offset:       6rem;
 .coupon-code-add,
 .coupon-code-cancel,
 .shipping-estimate-show,
+.shipping-estimate-hide,
 .gift-certificate-add,
 .gift-certificate-cancel {
     color: stencilColor("color-textSecondary");
@@ -433,7 +404,7 @@ $card-preview-zoom-bottom-offset:       6rem;
 }
 
 .coupon-code-cancel,
-.shipping-estimate-show[aria-expanded="true"] {
+.shipping-estimate-hide {
     font-style: italic;
 }
 
@@ -535,15 +506,39 @@ $card-preview-zoom-bottom-offset:       6rem;
     }
 }
 
-.cart-additionalCheckoutButtons {
-    @extend %additionalCheckoutButtons;
+.cart-additionalCheckoutButtons { // 1
+    @include clearfix;
+
+    // scss-lint:disable SelectorFormat
+    .FloatRight {
+        @include clearfix;
+
+        // scss-lint:disable SelectorDepth, NestingDepth
+        p {
+            // scss-lint:disable ImportantRule
+            float: none !important;
+            margin: spacing("third") 0;
+            text-align: right;
+        }
+
+        div {
+            float: right;
+        }
+    }
+
+    .CheckoutButton {
+        margin-bottom: spacing("base");
+
+        &:first-child {
+            margin-top: spacing("single");
+        }
+
+        &:last-child {
+            margin-bottom: spacing("single");
+        }
+    }
 }
 
-.previewCart-additionalCheckoutButtons {
-    @extend %additionalCheckoutButtons;
-    padding-bottom: spacing("single");
-    padding-right: spacing("single");
-}
 
 // Cart Preview
 // -----------------------------------------------------------------------------
@@ -551,11 +546,6 @@ $card-preview-zoom-bottom-offset:       6rem;
 // 1. Need to vertically align a block of text
 //
 // -----------------------------------------------------------------------------
-
-.previewCartWrapper {
-    max-height: calc(100vh - #{$card-preview-zoom-bottom-offset});
-    overflow: auto;
-}
 
 .previewCartList {
     @include u-listReset;
@@ -583,26 +573,15 @@ $card-preview-zoom-bottom-offset:       6rem;
 
 .previewCartItem-image {
     @include grid-column(4, $float: false);
-
-    @include lazy-loaded-padding("productthumb_size");
     padding: 0;
-    position: relative;
     text-align: center;
+    position: relative;
 
     img {
         @include lazy-loaded-img;
-        max-height: 90%;
     }
 
-    &::after {
-        @include breakpoint("xxsmall") {
-            padding-bottom: 75%;
-        }
-
-        @include breakpoint("xsmall") {
-            padding-bottom: 100%;
-        }
-    }
+    @include lazy-loaded-padding('productthumb_size');
 }
 
 .previewCartItem-content {
@@ -635,14 +614,7 @@ $card-preview-zoom-bottom-offset:       6rem;
     @include grid-row;
     border-top: container("border");
     display: block;
-
-    @include breakpoint("xxsmall") {
-        padding: spacing("half") spacing("quarter");
-    }
-
-    @include breakpoint("xsmall") {
-        padding: spacing("single") spacing("half");
-    }
+    padding: spacing("single") spacing("half");
 
     .button {
         margin: 0;

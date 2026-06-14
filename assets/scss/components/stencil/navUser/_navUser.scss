@@ -38,8 +38,9 @@
         box-shadow: container("dropShadow");
         position: absolute;
 
+        // scss-lint:disable NestingDepth
         &.is-open {
-            &::before {
+            &:before {
                 @include css-triangle(
                     $triangle-direction: "bottom",
                     $triangle-size: 10px,
@@ -50,7 +51,7 @@
                 position: absolute;
             }
 
-            &::after {
+            &:after {
                 @include css-triangle(
                     $triangle-direction: "bottom",
                     $triangle-size: 8px,
@@ -78,10 +79,12 @@
     &.is-open {
         color: stencilColor("navUser-color-hover");
 
+        // scss-lint:disable NestingDepth
         svg {
             fill: stencilColor("navUser-color-hover");
             stroke: stencilColor("navUser-color-hover");
         }
+        // scss-lint:enable NestingDepth
     }
 
     .icon {
@@ -96,12 +99,14 @@
 }
 
 .navUser-action--currencySelector + .dropdown-menu {
-    &::before {
+    &:before {
+        // scss-lint:disable ImportantRule
         left: auto !important; // 6
         right: spacing("half"); // 6
     }
 
-    &::after {
+    &:after {
+        // scss-lint:disable ImportantRule
         left: auto !important; // 6
         right: spacing("half") + remCalc(2px); // 6
     }
@@ -111,11 +116,13 @@
     max-width: remCalc(300px);
     padding: spacing("single");
 
-    &::before {
+    &:before {
+        // scss-lint:disable ImportantRule
         left: remCalc(140px) !important; // 3
     }
 
-    &::after {
+    &:after {
+        // scss-lint:disable ImportantRule
         left: remCalc(142px) !important; // 3
     }
 }
@@ -135,7 +142,7 @@
         fill: stencilColor("navUser-color");
     }
     
-    &:not(.navUser-item--account):hover {
+    &:hover {
         svg, g {
             fill: stencilColor("navUser-color-hover");
             stroke: stencilColor("navUser-color-hover");
@@ -161,16 +168,10 @@
 .navUser-item--cart {
     display: block;
 
-    // removing cart link for small screens when quantity is 0
-    &__hidden-s {
-        @media (max-width: $screen-small) {
-            display: none;
-        }
-    }
-
     .navUser-action {
         color: stencilColor("navUser-color");
 
+        // scss-lint:disable NestingDepth
         &:hover,
         &.is-open {
             color: stencilColor("navUser-color-hover");
@@ -180,24 +181,28 @@
     .dropdown-menu {
         max-width: remCalc(320px);
 
+        // scss-lint:disable NestingDepth
         &.is-open {
+            top: auto !important; // 7
+            left: auto !important; // 7
+            right: remCalc(5px); // 7
             @include breakpoint("medium") {
                 right: 0; // 7
             }
 
-            &::before,
-            &::after {
+            &:before,
+            &:after {
                 left: auto;
             }
 
-            &::before {
+            &:before {
                 right: spacing("half") - remCalc(5px); // 8
                 @include breakpoint("medium") {
                     right: spacing("half"); // 8
                 }
             }
 
-            &::after {
+            &:after {
                 right: spacing("half") - remCalc(3px); // 8
                 @include breakpoint("medium") {
                     right: spacing("half") + remCalc(2px); // 8
@@ -224,7 +229,10 @@
 }
 
 .navUser-item--account {
+
     .navUser-or {
+
+        // scss-lint:disable NestingDepth
         + .navUser-action {
             margin-right: -0.5rem; // 1
         }
@@ -253,10 +261,12 @@
 // -----------------------------------------------------------------------------
 
 .navUser-action--quickSearch {
+
     &.is-open {
         position: relative;
 
-        &::before {
+        // scss-lint:disable NestingDepth
+        &:before {
             @include css-triangle(
                 $triangle-direction: "bottom",
                 $triangle-size: 10px,
@@ -272,7 +282,6 @@
 
 .dropdown--quickSearch {
     background-color: $dropdown--quickSearch-backgroundColor;
-    display: none;
     padding: spacing("single") 0;
 
     @include breakpoint("small") {
@@ -280,7 +289,7 @@
     }
 
     &.is-open {
-        display: block;
+        // scss-lint:disable ImportantRule
         left: 0 !important; // 1
         outline: none;
         right: 0 !important; // 1

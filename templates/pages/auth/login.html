@@ -1,12 +1,12 @@
 {{#partial "page"}}
-<div class="container">
-    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+<div class="container login-container">
+    <!--{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}-->
     <h1 class="page-heading">{{lang 'login.heading' }}</h1>
     {{#if forms.login.error}}
-        {{> components/common/alert/alert-error forms.login.error}}
+        {{> components/common/alert-error forms.login.error}}
     {{/if}}
     {{#if forms.login.success}}
-        {{> components/common/alert/alert-success forms.login.success}}
+        {{> components/common/alert-success forms.login.success}}
     {{/if}}
     <div class="login-row account account--fixed">
         <form class="login-form form" action="{{urls.auth.check_login}}" method="post">
@@ -21,8 +21,12 @@
                 <input class="form-input" id="login_pass" type="password" name="login_pass" autocomplete="off">
             </div>
             <div class="form-actions">
+                <div class="login-button">
                 <input type="submit" class="button button--primary" value="{{lang 'login.submit_value' }}">
+                </div>
+                <div class="forgort-psw">
                 <a class="forgot-password" href="{{urls.auth.forgot_password}}">{{lang 'login.forgot_password' }}</a>
+                </div>
             </div>
         </form>
         {{#if settings.account_creation_enabled}}

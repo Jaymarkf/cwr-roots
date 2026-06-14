@@ -4,22 +4,14 @@ import nod from './common/nod';
 import Wishlist from './wishlist';
 import validation from './common/form-validation';
 import stateCountry from './common/state-country';
-import {
-    classifyForm,
-    Validators,
-    announceInputErrorMessage,
-    insertStateHiddenField,
-    createPasswordValidationErrorTextObject,
-} from './common/utils/form-utils';
-import { createTranslationDictionary } from './common/utils/translations-utils';
+import { classifyForm, Validators, insertStateHiddenField } from './common/form-utils';
 import { creditCardType, storeInstrument, Validators as CCValidators, Formatters as CCFormatters } from './common/payment-method';
 import swal from './global/sweet-alert';
-import compareProducts from './global/compare-products';
 
 export default class Account extends PageManager {
     constructor(context) {
         super(context);
-        this.validationDictionary = createTranslationDictionary(context);
+
         this.$state = $('[data-field-type="State"]');
         this.$body = $('body');
     }
@@ -32,8 +24,6 @@ export default class Account extends PageManager {
         const $paymentMethodForm = classifyForm('form[data-payment-method-form]');
         const $reorderForm = classifyForm('[data-account-reorder-form]');
         const $invoiceButton = $('[data-print-invoice]');
-
-        compareProducts(this.context);
 
         // Injected via template
         this.passwordRequirements = this.context.passwordRequirements;
@@ -131,21 +121,20 @@ export default class Account extends PageManager {
 
             if (!submitForm) {
                 event.preventDefault();
-                swal.fire({
+                swal({
                     text: this.context.selectItem,
-                    icon: 'error',
+                    type: 'error',
                 });
             }
         });
     }
 
     initAddressFormValidation($addressForm) {
-        const validationModel = validation($addressForm, this.context);
+        const validationModel = validation($addressForm);
         const stateSelector = 'form[data-address-form] [data-field-type="State"]';
         const $stateElement = $(stateSelector);
         const addressValidator = nod({
             submit: 'form[data-address-form] input[type="submit"]',
-            tap: announceInputErrorMessage,
         });
 
         addressValidator.add(validationModel);
@@ -171,7 +160,7 @@ export default class Account extends PageManager {
 
                 if ($field.is('select')) {
                     $last = field;
-                    Validators.setStateCountryValidation(addressValidator, field, this.validationDictionary.field_not_blank);
+                    Validators.setStateCountryValidation(addressValidator, field);
                 } else {
                     Validators.cleanUpStateValidation(field);
                 }
@@ -209,9 +198,9 @@ export default class Account extends PageManager {
                 return true;
             }
 
-            swal.fire({
+            swal({
                 text: errorMessage,
-                icon: 'error',
+                type: 'error',
             });
 
             return event.preventDefault();
@@ -231,12 +220,9 @@ export default class Account extends PageManager {
         $paymentMethodForm.find('#state.form-field').attr('data-validation', `{ "type": "singleline", "label": "${this.context.stateLabel}", "required": true, "maxlength": 0 }`);
         $paymentMethodForm.find('#postal_code.form-field').attr('data-validation', `{ "type": "singleline", "label": "${this.context.postalCodeLabel}", "required": true, "maxlength": 0 }`);
 
-        const validationModel = validation($paymentMethodForm, this.context);
+        const validationModel = validation($paymentMethodForm);
         const paymentMethodSelector = 'form[data-payment-method-form]';
-        const paymentMethodValidator = nod({
-            submit: `${paymentMethodSelector} input[type="submit"]`,
-            tap: announceInputErrorMessage,
-        });
+        const paymentMethodValidator = nod({ submit: `${paymentMethodSelector} input[type="submit"]` });
         const $stateElement = $(`${paymentMethodSelector} [data-field-type="State"]`);
 
         let $last;
@@ -258,7 +244,7 @@ export default class Account extends PageManager {
 
             if ($field.is('select')) {
                 $last = field;
-                Validators.setStateCountryValidation(paymentMethodValidator, field, this.validationDictionary.field_not_blank);
+                Validators.setStateCountryValidation(paymentMethodValidator, field);
             } else {
                 Validators.cleanUpStateValidation(field);
             }
@@ -313,9 +299,9 @@ export default class Account extends PageManager {
                 storeInstrument(this.context, data, () => {
                     window.location.href = this.context.paymentMethodsUrl;
                 }, () => {
-                    swal.fire({
+                    swal({
                         text: this.context.generic_error,
-                        icon: 'error',
+                        type: 'error',
                     });
                 });
             }
@@ -323,11 +309,10 @@ export default class Account extends PageManager {
     }
 
     registerEditAccountValidation($editAccountForm) {
-        const validationModel = validation($editAccountForm, this.context);
+        const validationModel = validation($editAccountForm);
         const formEditSelector = 'form[data-edit-account-form]';
         const editValidator = nod({
             submit: '${formEditSelector} input[type="submit"]',
-            tap: announceInputErrorMessage,
         });
         const emailSelector = `${formEditSelector} [data-field-type="EmailAddress"]`;
         const $emailElement = $(emailSelector);
@@ -343,11 +328,10 @@ export default class Account extends PageManager {
 
         if ($emailElement) {
             editValidator.remove(emailSelector);
-            Validators.setEmailValidation(editValidator, emailSelector, this.validationDictionary.valid_email);
+            Validators.setEmailValidation(editValidator, emailSelector);
         }
 
         if ($passwordElement && $password2Element) {
-            const { password: enterPassword, password_match: matchPassword } = this.validationDictionary;
             editValidator.remove(passwordSelector);
             editValidator.remove(password2Selector);
             Validators.setPasswordValidation(
@@ -355,7 +339,6 @@ export default class Account extends PageManager {
                 passwordSelector,
                 password2Selector,
                 this.passwordRequirements,
-                createPasswordValidationErrorTextObject(enterPassword, enterPassword, matchPassword, this.passwordRequirements.error),
                 true,
             );
         }
@@ -411,7 +394,6 @@ export default class Account extends PageManager {
     registerInboxValidation($inboxForm) {
         const inboxValidator = nod({
             submit: 'form[data-inbox-form] input[type="submit"]',
-            tap: announceInputErrorMessage,
         });
 
         inboxValidator.add([

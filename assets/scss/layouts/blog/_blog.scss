@@ -23,9 +23,11 @@
         text-align: center;
     }
 
+    // scss-lint:disable SelectorFormat
     .addthis_toolbox {
         margin-top: spacing("double");
     }
+    // scss-lint:enable SelectorFormat
 }
 
 .blog-title {
@@ -54,8 +56,8 @@
 
 .blog-thumbnail {
     margin: 0 auto spacing("single");
-    max-width: get_width(stencilString("blog_size"));
     position: relative;
+    max-width: get_width(stencilString('blog_size'));
 
     img {
         width: 100%;

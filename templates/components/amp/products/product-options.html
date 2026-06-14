@@ -8,7 +8,9 @@
                     {{{dynamicComponent 'components/products/options'}}}
                 {{/each}}
             </div>
-            {{> components/products/add-to-cart}}
+            {{#if product.can_purchase}}
+                {{> components/products/add-to-cart}}
+            {{/if}}
             <div class="loadingOverlay"></div>
         </form>
     </div>

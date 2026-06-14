@@ -1,11 +1,13 @@
-<div class="heroCarousel-content{{#and (if heading '==' false) (if text '==' false)}} heroCarousel-content--empty{{/and}}">
+<div class="headerbanner-box">
     {{#if heading}}
-        <p class="heroCarousel-title">{{{heading}}}</p>
+        <h1 class="homebanner-heading">{{heading}}</h1>
     {{/if}}
     {{#if text}}
-        <p class="heroCarousel-description">{{{text}}}</p>
+        <p class="homebanner-p">{{text}}</p>
     {{/if}}
-    {{#if button_text}}
-        <span class="heroCarousel-action button button--primary button--large">{{button_text}}</span>
-    {{/if}}
+    <div class="heroCarousel-content{{#unless show_background}} heroCarousel-content--empty{{/unless}}">
+        {{#if button_text}}
+            <span class="heroCarousel-action button button--primary button--large">{{button_text}}</span>
+        {{/if}}
+    </div>
 </div>

@@ -20,6 +20,8 @@
     vertical-align: top;
 
     + .compareTable-row {
+
+        // scss-lint:disable NestingDepth
         .compareTable-heading,
         .compareTable-item {
             border-top: container("border");
@@ -109,10 +111,6 @@
     .card-body {
         min-height: spacing("single") * 4;
         padding-top: spacing("base");
-    }
-
-    .card-figure {
-        overflow: visible;
     }
 }
 

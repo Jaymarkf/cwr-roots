@@ -1,5 +1,5 @@
 <div class="container 4661726c6579">
-    {{#or product.description product.videos.list.length}}
+    {{#or theme_settings.show_product_details_tabs product.videos.list.length}}
         <div class="accordion-block">
             <div
                 class="accordion-navigation toggleLink is-open"
@@ -18,6 +18,7 @@
                     </svg>
                 </div>
             </div>
+    
             <div id="accordion--description" class="accordion-content is-open">
                 <div {{#if schema}} itemprop="description"{{/if}}>
                     {{{product.description}}}

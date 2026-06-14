@@ -53,18 +53,18 @@ category:
             {{category.name}}
         </h1>
     </div>
-    <div class="page-content" id="product-listing-container">
+    <main class="page-content" id="product-listing-container">
         {{#if category.products}}
             {{> components/amp/category/product-listing}}
         {{else}}
             <p>{{lang 'categories.no_products'}}</p>
         {{/if}}
-    </div>
+    </main>
     {{> components/amp/category/subcategories}}
     {{> components/amp/common/footer}}
     {{#if settings.amp_analytics_id}}
         <amp-analytics type="googleanalytics">
-            <script nonce="{{nonce}}" type="application/json">
+            <script type="application/json">
             {
                 "vars": {
                     "account": "{{settings.amp_analytics_id}}"

@@ -1,7 +1,7 @@
 <ul class="productGrid wishlistGrid">
     {{#each wishlist.items}}
     <li class="product">
-        {{> components/products/card id=product_id theme_settings=../theme_settings}}
+        {{> components/products/wishlist-card id=product_id theme_settings=../theme_settings}}
         
         {{#if ../show_remove}}
             <form action="{{remove_url}}" class="form wishlist-item-remove" method="post">
@@ -11,4 +11,3 @@
     </li>
     {{/each}}
 </ul>
-{{> components/common/paginator wishlist.pagination}}

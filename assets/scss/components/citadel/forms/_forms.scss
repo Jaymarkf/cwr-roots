@@ -7,6 +7,7 @@
 // -----------------------------------------------------------------------------
 
 .form--hiddenLabels {
+
     .form-label {
         @include u-hidden("visually");
     }
@@ -25,12 +26,15 @@
 // -----------------------------------------------------------------------------
 
 .form-field--error {
+
     .form-input {
         float: none;
     }
 
     .form-inlineMessage {
-        &::before {
+
+        // scss-lint:disable NestingDepth
+        &:before {
             background: $form-error-icon no-repeat;
             background-size: $form-inlineMessage-backgroundSize;
             content: "";
@@ -46,21 +50,14 @@
 }
 
 .form-field--success {
+
     .form-input[type="text"] {
-        padding-right: $form-success-input-paddingRight;
         background: {
             image: $form-success-icon;
             position: right $form-success-icon-right center;
             repeat: no-repeat;
         }
-    }
-
-    .form-input[name="credit_card_number"] {
-        background-position: right $form-success-icon-check-right center;
-    }
-
-    .form-input[name="cvv"] {
-        background-position: right $form-success-icon-check-right center;
+        padding-right: $form-success-input-paddingRight;
     }
 }
 
@@ -70,7 +67,10 @@
 
 .form-checkbox,
 .form-radio {
+
     + .form-label {
+
+        // scss-lint:disable NestingDepth
         &:last-child {
             display: block;
             margin-bottom: $form-checkRadio-label-last-marginBottom;
@@ -86,16 +86,6 @@
     }
 }
 
-.form-option-wrapper {
-    display: inline-block;
-    position: relative;
-
-    .form-radio,
-    .form-checkbox {
-        bottom: 0.5rem;
-        left: 0.5rem;
-    }
-}
 
 // Citadel form-actions
 // -----------------------------------------------------------------------------
@@ -120,6 +110,7 @@
             width: auto;
         }
 
+        // scss-lint:disable NestingDepth
         + .button,
         + input,
         + a {
@@ -129,6 +120,7 @@
                 margin: 0 0 0 spacing("half");
             }
         }
+        // scss-lint:enable NestingDepth
     }
 }
 
@@ -139,11 +131,6 @@
 //    appear before the button.
 //
 // -----------------------------------------------------------------------------
-@mixin placeholder {
-    &::-webkit-input-placeholder {@content; }
-    &::-moz-placeholder {@content; }
-    &:-ms-input-placeholder {@content; }
-}
 
 .form-label--alternate {
     font-family: fontFamily("headingSans");
@@ -201,6 +188,7 @@
 }
 
 .form-prefixPostfix {
+
     &.wrap {
         flex-wrap: wrap;
     }
@@ -214,10 +202,6 @@
     .form-input {
         @include breakpoint("large") {
             width: auto;
-        }
-
-        @include placeholder {
-            color: $formInput-placeholder-color;
         }
     }
 
@@ -234,24 +218,6 @@
             margin-bottom: 0;
         }
     }
-}
-
-.form-prefixPostfix--centeredColumn {
-    &.wrap {
-        flex-direction: column;
-    }
-
-    .g-recaptcha {
-        margin: 2em auto 0;
-    }
-
-    .form-prefixPostfix-button--postfix {
-    
-        @include breakpoint("large") {
-            margin: 1em 0 spacing("half");
-        }
-    }
-
 }
 
 .form-prefixPostfix-button--postfix {
@@ -285,10 +251,6 @@
     text-align: center;
     vertical-align: middle;
     width: remCalc(35px);
-
-    .form-field--success & {
-        float: none;
-    }
 }
 
 
@@ -337,7 +299,7 @@
     min-width: initial;
     padding: 0;
 
-    @include breakpoint("small") { // 4
+    @include breakpoint('small') { // 4
         pointer-events: inherit; // 3
     }
 }
@@ -401,11 +363,12 @@
         overflow: hidden;
         position: relative;
 
+        // scss-lint:disable NestingDepth
         &.unavailable {
             background-color: $productOptions-disable-background-color;
             opacity: $productOptions-disable-opacity;
 
-            &::before {
+            &:before {
                 background-color: $productOptions-strikethrough-color;
                 content: "";
                 height: 2px;

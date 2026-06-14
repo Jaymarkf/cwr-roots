@@ -26,7 +26,7 @@ export default function loaded() {
         }
 
         if (windowWidth() <= 800) {
-            $('.navPages-mainNav .navPages-item > a > .navPages-action-moreIcon').on('click', function mobileExpand(event) {
+            $('.navPages-item > a > .navPages-action-moreIcon').on('click', function mobileExpand(event) {
                 event.preventDefault();
                 $(this).parents('li:first').toggleClass('link-expanded');
             });
@@ -46,7 +46,7 @@ export default function loaded() {
             $('.navUser-item--cart').css('height', `${logoHeight}px`);
         } else {
             $('.navUser-item--cart').css('height', 'auto');
-            $('.navPages-container').css('padding-top', '0');
+            $('.navPages-container').css('padding-top', 'inherit');
         }
     }
 
@@ -58,14 +58,12 @@ export default function loaded() {
         const pageOffset = $(window).scrollTop();
 
         if (pageOffset > mobileHeaderHeight) {
-            if (!$('.quickSearchWrap .form-input').is(':focus')){
-                if (!$('.header').hasClass('slim')) {
-                    $('.header').addClass('slim');
-                }
-                $('.header').css('height', `${mobileHeaderHeight - searchHeight}px`);
-                $('body').css('padding-top', `${mobileHeaderHeight - searchHeight}px`);
-                $('.navUser-item--mobile-search').css('top', '0');
+            if (!$('.header').hasClass('slim')) {
+                $('.header').addClass('slim');
             }
+            $('.header').css('height', `${mobileHeaderHeight - searchHeight}px`);
+            $('body').css('padding-top', `${mobileHeaderHeight - searchHeight}px`);
+            $('.navUser-item--mobile-search').css('top', '0');
         }
 
         if (pageOffset === 0) {
@@ -195,7 +193,7 @@ export default function loaded() {
 
             if ($liClass === 'navPage-subMenu-item') {
                 // test if there is room for the group in the current column
-                if (colMenuCount + colGroupCount > numPerColumn && colMenuHtml !== '<ul>') {
+                if (colMenuCount + colGroupCount > numPerColumn) {
                     // if the group doesn't fit, start a new column
                     colMenuHtml += '</ul><ul>';
                     colMenuCount = 0;
@@ -283,7 +281,6 @@ export default function loaded() {
             mobileNavPadding();
             prepareMenu();
             headerCompress();
-            closeMiniCart();
         }, 500);
     });
 
@@ -316,50 +313,29 @@ export default function loaded() {
     });
 
     // compare functionality
-    $('.compare-input').on('change', function compareToggle() {
-        checkCompare($(this));
-    });
-    
-    if ($('.page-sidebar').length > 0){
-        // re-bind compare onchange when filters update
-        const config = { attributes: true, childList: true, subtree: true };
-        const callback = function(mutationsList, observer) {
-            // Use traditional 'for loops' for IE 11
-            $('.compare-input').on('change', function compareToggle() {
-                checkCompare($(this));
-            });
-        };
-        
-        const observer = new MutationObserver(callback);
-        observer.observe($('.page-sidebar').get(0), config);
-    }
+    $('.compare-input').on('change', function checkCompare() {
+        const isSelected = $(this).is(':checked');
+        const compareLabel = $(this).parent();
 
-    $(document).ajaxComplete(() => {
-        $('.compare-input').on('change', function compareToggle() {
-            checkCompare($(this));
-        });
-    });
-    
-    function checkCompare($this) {
-        const isSelected = $this.is(':checked');
-        const compareLabel = $this.parent();
-        
         if (isSelected) {
             compareLabel.find('span').show();
             compareLabel.next().css('visibility', 'visible');
-            compareLabel.next().show();
         } else {
             compareLabel.find('span').hide();
             compareLabel.next().css('visibility', 'hidden');
-            compareLabel.next().hide();
         }
-    }
+
+        if ($('.compare-input:checked').length > 0) {
+            $('.compare-button-wrap').show();
+        } else {
+            $('.compare-button-wrap').hide();
+        }
+    });
 
     // review anchor link
     $('.productView-reviewLink a').on('click', (event) => {
         event.preventDefault();
-
-        const reviewsOffset = $('#reviews-accordion').offset() ? $('#reviews-accordion').offset().top : 0;
+        const reviewsOffset = $('#reviews-accordion').offset().top;
         const headerHeight = $('.header-logo--wrap').outerHeight(true);
         $(window).scrollTop(reviewsOffset - headerHeight);
     });
@@ -368,10 +344,4 @@ export default function loaded() {
     $('.footer-info-dropdown .footer-info-heading').on('click', function toggleFooterBlocks() {
         $(this).parent().toggleClass('is-open');
     });
-}
-
-function closeMiniCart() {
-    if ($('.navUser-item--cart .is-open').length > 0 ){
-        $('.navUser-item--cart a').trigger('click');
-    }
 }

@@ -68,14 +68,14 @@
 }
 
 .account-product-figure {
-
-    @include lazy-loaded-padding("productthumb_size");
     align-items: center;
     display: flex;
     flex-direction: column;
     margin: 0 spacing("single") + spacing("third") 0 0;
     position: relative;
     width: 70px;
+
+    @include lazy-loaded-padding('productthumb_size');
 }
 
 .account-product-download {
@@ -216,6 +216,7 @@
             left: -2.5rem;
         }
 
+        // scss-lint:disable SelectorDepth, NestingDepth
         .form-label {
             height: spacing("single");
             margin: 0;
@@ -338,6 +339,7 @@
 // -----------------------------------------------------------------------------
 
 .account {
+
     .pagination {
         color: color("greys", "light");
         margin-top: spacing("double");
@@ -350,6 +352,7 @@
 // -----------------------------------------------------------------------------
 
 .account-message {
+
     .is-read {
         color: color("greys", "light");
     }

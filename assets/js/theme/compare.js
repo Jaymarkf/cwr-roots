@@ -4,7 +4,7 @@ import compareProducts from './global/compare-products';
 
 export default class Compare extends PageManager {
     onReady() {
-        compareProducts(this.context);
+        compareProducts(this.context.urls);
 
         const message = this.context.compareRemoveMessage;
 

@@ -1,9 +1,13 @@
 {{#partial "page"}}
+<div class="my-account">
+    <div class="my-account-header">
+        <h1>My Account</h1>
+    </div>
 <div class="container">
     <div class="account">
         {{#if settings.show_wishlist}}
-            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
-            <h2 class="page-heading">
+           <!-- {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+            <h2 class="page-heading">-->
                 {{#if forms.wishlist.id}}
                     {{lang 'account.wishlists.edit'}}
                 {{else}}
@@ -18,6 +22,7 @@
             {{> components/account/add-wishlist}}
         {{/if}}
     </div>
+</div>
 </div>
 {{/partial}}
 {{> layout/base}}

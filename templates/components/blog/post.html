@@ -1,5 +1,5 @@
-<article class="blog{{#if post.body}} full-post{{/if}}">
-    <div class="blog-post-figure">
+<article class="blog{{#if post.body}} full-post{{/if}}" role="article" aria-label="{{name}}">
+   <!-- <div class="blog-post-figure">
         {{#if post.thumbnail}}
             <figure class="blog-thumbnail">
                 <a href="{{post.url}}">
@@ -7,15 +7,39 @@
                 </a>
             </figure>
         {{/if}}
-    </div>
+    </div>-->
 
     <div class="blog-post-body">
+        {{#if post.title "===" "Breaking Free of the “Forever Chemical” That Threatens Our Water Supply"}}
         <header class="blog-header">
-            <p class="blog-date">{{#if post.author}}{{lang 'blog.posted_by' name=post.author}} on {{/if}}{{post.date_published}}</p>
-            <h{{#if is_blog_post}}1{{else}}2{{/if}} class="blog-title">
+            {{#if page_type '==' 'blog_post'}}
+            <p class="blog-date mb-3">Dr. Roy Speiser V.P., CWR Environmental</p>
+            <h1 class="blog-title text-dark" style="font-size: 32px;">
+                <a href="{{post.url}}" style="color: #222;">{{post.title}}</a>
+            </h1>
+            {{else}}
+            <p class="blog-date">Dr. Roy Speiser V.P., CWR Environmental</p>
+            <h3 class="blog-title">
                 <a href="{{post.url}}">{{post.title}}</a>
-            </h{{#if is_blog_post}}1{{else}}2{{/if}}>
+            </h3>
+            {{/if}}
         </header>
+        {{else}}
+        <header class="blog-header">
+            {{#if post.title '==' 'Low-Dose Chronic Air Pollution Disrupts Metabolic Health'}}
+             <p class="blog-date">{{#if post.author}}{{lang 'blog.posted_by' name=post.author}} on {{/if}}{{post.date_published}}</p>
+             <p><strong>Reposted by: </strong> Dr. Roy M. Speiser, V.P., CWR, Environmental</p>
+                <h1 class="blog-title" style="font-size: 21px">
+                    <a href="{{post.url}}">{{post.title}}</a>
+                </h1>
+            {{else}}
+            <p class="blog-date">{{#if post.author}}{{lang 'blog.posted_by' name=post.author}} on {{/if}}{{post.date_published}}</p>
+                <h1 class="blog-title" style="font-size: 21px">
+                    <a href="{{post.url}}">{{post.title}}</a>
+                </h1>
+            {{/if}}
+        </header>
+        {{/if}}
 
         <div class="blog-post">
             {{#if post.body}}
@@ -23,10 +47,10 @@
             {{else}}
                 {{{post.summary}}}
                 {{#if post.show_read_more}}
-                    &hellip; <p class="read-more"><a href="{{url}}" aria-label="{{post.title}} {{lang 'blog.read_more'}}"><strong>{{lang 'blog.read_more'}}</strong>
-                        <i class="icon" aria-hidden="true">
+                    &hellip; <p class="read-more"><a href="{{url}}"><strong>Continue Reading</strong>
+                        <span class="icon" aria-hidden="true">
                             <svg><use xlink:href="#icon-chevron-right" /></svg>
-                        </i>
+                        </span>
                     </a></p>
                 {{/if}}
             {{/if}}
@@ -45,7 +69,7 @@
             {{/if}}
         {{/if}}
 
-        {{>components/common/share url=post.url}}
+        {{>components/common/share}}
 
     </div>
 </article>

@@ -11,41 +11,23 @@
 //
 // -----------------------------------------------------------------------------
 
-.card {
-    &:focus-within {
-        .card-figcaption {
-            opacity: 1;
-        }
-    }
-
-    &.focus-within {
-        .card-figcaption {
-            opacity: 1;
-        }
-    }
-}
 
 .card-figure {
     margin-top: $card-figure-marginTop;
-    padding: 3px;
     position: relative;
-
     &:hover {
+
+        // scss-lint:disable NestingDepth
         .card-figcaption {
             opacity: 1;
         }
-    }
-
-    &__link {
-        display: block;
-        position: relative;
     }
 }
 
 .card-img-container {
+    max-width: get-width(stencilString('productgallery_size'));
 
-    @include lazy-loaded-padding("productgallery_size");
-    max-width: get-width(stencilString("productgallery_size"));
+    @include lazy-loaded-padding('productgallery_size');
 }
 
 .card-figcaption {
@@ -67,11 +49,10 @@
 .card-image {
     @include lazy-loaded-img;
     border: 0;
-    /* Object-fit polyfill */
-    font-family: "object-fit: contain;";
     max-height: 100%;
     object-fit: contain;
-    width: 100%;
+    /* Object-fit polyfill */
+    font-family: 'object-fit: contain;';
 }
 
 .card-title {
@@ -80,9 +61,9 @@
 
     > a {
         color: $card-title-color;
-        display: block;
         text-decoration: $card-title-textDecoration;
 
+        // scss-lint:disable NestingDepth
         &:hover {
             color: $card-title-color-hover;
         }
@@ -106,11 +87,6 @@
     &:active {
         background-color: $card-figcaption-button-backgroundHover;
         border: $card-figcaption-button-border;
-    }
-    .card-figcaption-body & {
-        &:focus {
-            outline: revert;
-        }
     }
 }
 
@@ -146,6 +122,7 @@
     &:hover {
         border-color: stencilColor("color-primary");
 
+        // scss-lint:disable SelectorDepth, NestingDepth
         .card-body {
             background-color: stencilColor("color-primary");
 

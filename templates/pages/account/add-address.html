@@ -1,20 +1,24 @@
 {{#partial "page"}}
+<div class="my-account">
+    <div class="my-account-header">
+        <h1>My Account</h1>
+    </div>
 <div class="container">
 
-    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+<!--    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
 
     {{#if forms.address.address_id}}
         <h2 class="page-heading">{{lang 'forms.address.edit.heading'}}</h2>
     {{else}}
         <h2 class="page-heading">{{lang 'forms.address.add.heading'}}</h2>
-    {{/if}}
+    {{/if}}-->
 
     {{> components/account/navigation account_page='addresses'}}
 
     <div class="account account--fixed">
 
         {{#if forms.address.error}}
-            {{> components/common/alert/alert-error forms.address.error}}
+            {{> components/common/alert-error forms.address.error}}
         {{/if}}
 
         <div class="account-body">
@@ -40,6 +44,7 @@
 
         </div>
     </div>
+</div>
 </div>
 {{/partial}}
 {{> layout/base}}

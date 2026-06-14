@@ -1,6 +1,6 @@
 # Roots Theme
 
-Up to date with Cornerstone v6.1.1
+Up to date with Cornerstone v4.1.0
 
 ## Install
 

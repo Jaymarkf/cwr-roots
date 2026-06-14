@@ -27,28 +27,25 @@
     padding: 10px 0 2px;
 }
 
-.amp-header-logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-grow: 1;
-    max-height: 55px;
-    padding-right: 3.92857rem;
-}
-
 .amp-header-link {
     display: inline-block;
     text-decoration: none;
-    vertical-align: middle;
 }
 
-.amp-header-link amp-img {
-    max-height: 55px;
+.amp-header-logo {
+  position: absolute;
+  width: 100%;
+  text-align: center;
 }
 
-.amp-header-link amp-img img {
-    min-width: auto;
-    width: auto;
+.amp-header-logo-container {
+  position: relative;
+  width: 94px;
+  height: 16px;
+}
+
+amp-img.amp-header-logo-image img {
+  object-fit: contain;
 }
 
 .amp-empty-space {
